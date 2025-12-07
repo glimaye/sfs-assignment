@@ -1,0 +1,8 @@
+replicaCount: 1
+image:
+  repository: your-repo/sfs-template
+  tag: latest
+service:
+  type: ClusterIP
+  port: 8080
+
