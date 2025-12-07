@@ -10,8 +10,14 @@ import com.sfs.interview.repo.DeviceRepository;
 import com.sfs.interview.repo.EmployeeRepository;
 import com.sfs.interview.repo.GroupRepository;
 import com.sfs.interview.service.GroupService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class GroupServiceImpl implements GroupService {
 
@@ -32,15 +38,15 @@ public class GroupServiceImpl implements GroupService {
     public GroupDto assignDeviceToGroup(Long groupId, Long deviceId) {
 
         Group group = groupRepository.findById(groupId)
-                .orElseThrow(() -> new IllegalArgumentException("Group not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,"Group not found"));
 
         Device device = deviceRepository.findById(deviceId)
-                .orElseThrow(() -> new IllegalArgumentException("Device not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,"Device not found"));
 
         // validation: both must belong to same plant
         if (group.getPlantId() == null || device.getPlantId() == null ||
                 !group.getPlantId().equals(device.getPlantId())) {
-            throw new IllegalArgumentException("Group and Device must belong to same plant");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"Group and Device must belong to same plant");
         }
 
         group.getDevices().add(device);
@@ -54,10 +60,10 @@ public class GroupServiceImpl implements GroupService {
     public GroupDto addMember(Long groupId, Long employeeId) {
 
         Group group = groupRepository.findById(groupId)
-                .orElseThrow(() -> new IllegalArgumentException("Group not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,"Group not found"));
 
         Employee emp = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,"Employee not found"));
 
         group.getMembers().add(emp);
         Group saved = groupRepository.save(group);
@@ -70,6 +76,14 @@ public class GroupServiceImpl implements GroupService {
         Group entity = GroupMapper.toEntity(g);
         Group saved = groupRepository.save(entity);
         return GroupMapper.toDTO(saved);
+    }
+
+    @Override
+    public List<GroupDto> list() {
+        return groupRepository.findAll()
+                .stream()
+                .map(GroupMapper::toDTO)
+                .collect(Collectors.toList());
     }
 }
 

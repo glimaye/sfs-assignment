@@ -10,10 +10,13 @@ import com.sfs.interview.repo.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public interface GroupService {
 
     GroupDto assignDeviceToGroup(Long groupId, Long deviceId);
     GroupDto addMember(Long groupId, Long employeeId);
     GroupDto save(GroupDto g);
+    List<GroupDto> list();
 }
