@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface TimeLogRepository extends JpaRepository<TimeLog, Long> {
     List<TimeLog> findByEmployeeId(Long employeeId);
-    Integer countByDeviceIdAndEndTimeIsNull( Long deviceId);
+    Integer countByDeviceIdAndEndTimeIsNull(Long devicePk);
 
     @Query("""
         SELECT t FROM TimeLog t

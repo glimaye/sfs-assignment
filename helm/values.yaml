@@ -1,6 +1,6 @@
 replicaCount: 1
 image:
-  repository: your-repo/sfs-template
+  repository: sfs-assignment/sfs-template
   tag: latest
 service:
   type: ClusterIP

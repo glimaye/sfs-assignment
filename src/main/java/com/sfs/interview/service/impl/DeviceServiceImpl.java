@@ -52,7 +52,7 @@ public class DeviceServiceImpl implements DeviceService {
 
     @Override
     public Integer getRequiredOperators(Long deviceId) {
-        Device device = deviceRepository.findByDeviceId(String.valueOf(deviceId))
+        Device device = deviceRepository.findById((deviceId))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT,"Device not found"));
         return device.getRequiredOperators();
     }

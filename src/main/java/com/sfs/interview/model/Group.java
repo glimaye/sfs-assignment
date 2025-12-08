@@ -19,11 +19,13 @@ public class Group {
     @JoinTable(name = "group_members",
       joinColumns = @JoinColumn(name = "group_id"),
       inverseJoinColumns = @JoinColumn(name = "employee_id"))
+    @Builder.Default
     private Set<Employee> members = new HashSet<>();
 
     @ManyToMany
     @JoinTable(name = "group_devices",
       joinColumns = @JoinColumn(name = "group_id"),
       inverseJoinColumns = @JoinColumn(name = "device_id"))
+    @Builder.Default
     private Set<Device> devices = new HashSet<>();
 }
